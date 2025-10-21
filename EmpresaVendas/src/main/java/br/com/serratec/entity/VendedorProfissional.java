@@ -1,7 +1,8 @@
 package br.com.serratec.entity;
 
 import jakarta.persistence.Entity;
-import jakarta.validation.constraints.NotBlank;
+
+
 
 @Entity
 public class VendedorProfissional extends Vendedor {

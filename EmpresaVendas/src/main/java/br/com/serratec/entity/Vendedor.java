@@ -2,6 +2,7 @@ package br.com.serratec.entity;
 
 import java.util.List;
 
+
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -23,7 +24,11 @@ import jakarta.validation.constraints.NotBlank;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING)
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
-@JsonSubTypes({ @JsonSubTypes.Type(value = VendedorAutonomo.class, name = "autonomo") })
+
+//   faz a mudança do tipo
+@JsonSubTypes({ @JsonSubTypes.Type(value = VendedorAutonomo.class, name = "autonomo"),
+@JsonSubTypes.Type(value = VendedorProfissional.class, name = "profissional") })
+
 public class Vendedor {
 
 	@Id
